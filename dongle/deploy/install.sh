@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Turns a Raspberry Pi (Zero 2 W class, Raspberry Pi OS Lite 64-bit) into the
-# screen mirror dongle: USB device mode, the daemon as a service and a Wi-Fi
-# access point for the phone.
+# Turns a Raspberry Pi Zero 2 W (Raspberry Pi OS Lite 64-bit or 32-bit) or
+# Zero W (Raspberry Pi OS Lite 32-bit) into the screen mirror dongle: USB
+# device mode, the daemon as a service and a Wi-Fi access point for the phone.
 #
 # Usage: sudo deploy/install.sh [options]
 #   --ssid NAME        Wi-Fi name of the access point (default: NBTMirror-xxxx)
@@ -138,7 +138,19 @@ fi
 
 # ---- the daemon ------------------------------------------------------------
 
-if [ ! -x "$SRC/build/nbtmirrord" ] || ! "$SRC/build/nbtmirrord" --help >/dev/null 2>&1; then
+MACHINE="$(uname -m)"
+if [ "$MACHINE" = armv6l ]; then
+    # Zero W (ARMv6). A 32-bit binary from another machine is usually built for
+    # ARMv7 and may start but die later on an instruction this CPU lacks, so a
+    # successful --help proves nothing here: always build on the board itself.
+    echo "Raspberry Pi Zero W class board (ARMv6): building nbtmirrord here; this can take a while on a single core."
+    REBUILD=1
+elif [ ! -x "$SRC/build/nbtmirrord" ] || ! "$SRC/build/nbtmirrord" --help >/dev/null 2>&1; then
+    REBUILD=1
+else
+    REBUILD=0
+fi
+if [ "$REBUILD" = 1 ]; then
     # No binary for this machine yet: build it here.
     if ! command -v cc >/dev/null || ! command -v make >/dev/null; then
         run apt-get update -qq

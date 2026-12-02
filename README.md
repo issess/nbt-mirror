@@ -7,7 +7,7 @@ NBT가 보기에는 평범한 USB 메모리에 큰 동영상 파일이 하나 �
 실제로는 그 파일에 저장된 내용이 없고, NBT가 파일을 읽는 순간에 방금 인코딩된 휴대폰 화면이 채워집니다.
 
 ```
-휴대폰 (루팅 불필요)                    동글 (Raspberry Pi Zero 2 W)                 차량
+휴대폰 (루팅 불필요)                    동글 (Raspberry Pi Zero 2 W / Zero W)        차량
 ┌──────────────────────┐   Wi-Fi   ┌─────────────────────────────────┐   USB   ┌────────────┐
 │ 화면 캡처 → H.264 인코딩 │ ───────▶ │ nbtmirrord                       │ ──────▶ │ NBT         │
 │ (NBT Mirror 앱)        │  TCP     │ 가상 FAT32 USB 메모리 + "라이브 파일" │  대용량  │ 동영상 재생  │
@@ -30,18 +30,21 @@ NBT가 보기에는 평범한 USB 메모리에 큰 동영상 파일이 하나 �
 
 ## 준비물
 
-- Raspberry Pi Zero 2 W (USB 장치 모드를 지원하고 Wi-Fi가 있는 보드)
-- microSD 카드, Raspberry Pi OS Lite **64-bit**
+- Raspberry Pi Zero 2 W 또는 Raspberry Pi Zero W (USB 장치 모드를 지원하고 Wi-Fi가 있는 보드)
+- microSD 카드와 Raspberry Pi OS Lite
+  - Zero 2 W: **64-bit**(권장) 또는 32-bit
+  - Zero W: **32-bit**만 가능합니다. Zero W의 CPU(ARMv6)는 64-bit OS를 실행할 수 없습니다.
 - USB 데이터 케이블: 보드의 **USB**라고 적힌 포트(전원 전용 PWR 포트가 아님) ↔ 차량 USB 포트.
   이 케이블 하나로 전원과 데이터가 함께 연결됩니다.
 - 안드로이드 10 이상 휴대폰. 루팅은 필요 없습니다.
 
 ## 1. 동글 설치 (Raspberry Pi)
 
-1. Raspberry Pi Imager로 Raspberry Pi OS Lite 64-bit를 설치하고, 집 Wi-Fi와 SSH를 켜 둡니다.
-2. 이 저장소의 `dongle/` 디렉터리를 Pi로 복사합니다.
+1. Raspberry Pi Imager로 Raspberry Pi OS Lite를 설치하고(Zero 2 W는 64-bit, Zero W는 32-bit), 집 Wi-Fi와 SSH를 켜 둡니다.
+2. 이 저장소의 `dongle/` 디렉터리를 Pi로 복사합니다. 다른 컴퓨터에서 빌드한 `dongle/build/`는 Pi에서 쓸 수 없으므로 지우고 복사하는 것이 깔끔합니다.
 
    ```bash
+   rm -rf dongle/build
    scp -r dongle pi@raspberrypi.local:~/
    ```
 
@@ -58,6 +61,8 @@ NBT가 보기에는 평범한 USB 메모리에 큰 동영상 파일이 하나 �
    - systemd 서비스 `nbtmirror` 등록 (부팅 시 자동 시작, 죽으면 자동 재시작)
    - NetworkManager로 Wi-Fi AP 생성 (주소 `192.168.77.1`, WPA2)
 
+   Zero W에서는 스크립트가 항상 보드에서 직접 빌드합니다. 코어가 하나라서 빌드에 시간이 좀 걸립니다.
+
    주요 옵션: `--country KR`(기본), `--channel 6`(기본), `--no-ap`, `--dry-run`, `--uninstall`.
    `--ssid`/`--psk`를 생략하면 임의로 만들어서 마지막에 출력합니다.
 
@@ -71,6 +76,20 @@ NBT가 보기에는 평범한 USB 메모리에 큰 동영상 파일이 하나 �
 
 동글 AP 대신 휴대폰의 핫스팟에 Pi를 접속시킬 수도 있습니다. `--no-ap`로 설치하고 Pi를 핫스팟에
 연결해 두면 됩니다. 앱은 같은 네트워크에서 동글이 1초마다 보내는 신호(UDP 47801)로 동글을 찾습니다.
+
+### Raspberry Pi Zero W에서 쓸 때
+
+Zero W도 Zero 2 W와 같은 USB 컨트롤러(dwc2)와 2.4 GHz Wi-Fi를 갖고 있어서 설치 방법과 사용 방법은 같습니다.
+다른 점은 CPU가 코어 하나(ARMv6, 1 GHz)이고 64-bit OS를 쓸 수 없다는 것입니다.
+
+- 동글은 영상을 인코딩하지 않고 휴대폰이 보낸 데이터를 USB로 넘기기만 하므로, 단일 코어로도 처리량은 충분할 것으로 예상합니다.
+  다만 Wi-Fi 수신과 USB 응답이 한 코어를 나눠 쓰기 때문에 Zero 2 W보다 지연이 들쭉날쭉할 수 있습니다.
+  화면이 자주 멈추면 "조정"의 "뒤에서 시작"을 100~300 ms로 주고 비트레이트를 낮춰 보세요.
+- 부팅이 Zero 2 W보다 느립니다. 동글을 꽂고 NBT에 USB 장치가 나타날 때까지 좀 더 기다려야 하고,
+  NBT가 장치를 놓치면 USB 소스를 다시 선택하거나 동글을 다시 꽂아 보세요.
+- 메모리는 512 MiB로 같습니다. 파일을 여러 개 두더라도 `--hist-mb`(기본 4)를 크게 늘리지 않으면 충분합니다.
+- 데몬은 보드에서 직접 빌드해야 합니다. 일반 리눅스 PC의 32-bit ARM 교차 컴파일러(arm-linux-gnueabihf)는 ARMv7용 코드를 만들어 Zero W에서 실행되지 않습니다.
+  `install.sh`는 Zero W를 감지하면 복사해 온 바이너리를 쓰지 않고 항상 새로 빌드합니다.
 
 ## 2. 앱 빌드와 설치
 
@@ -228,6 +247,7 @@ NBTMIRROR_OPTS="-v --trace /run/nbtmirror-trace.log"
 
 - 실제 휴대폰에서의 앱 실행(화면 캡처, 인코더, Wi-Fi 연결, 알림, 화면 켜짐 유지)
 - 실제 Raspberry Pi에서의 설치 스크립트(모의 실행만 함)와 dwc2 USB 컨트롤러에서의 동작
+- Raspberry Pi Zero W 지원: 32-bit ARMv6에서의 빌드와 실행, 단일 코어에서의 지연. 코드 검토만 했고 빌드·실행은 하지 않았습니다
 - 실제 NBT에서의 모든 동작
 - 데몬이 비정상 종료된 뒤의 자동 복구(아래 경고 참고)
 - 마지막 빌드 이후의 변경(주석 추가, 테스트 코드의 사소한 정리, 루프백 스크립트 수정)은 다시 빌드·실행하지 않았습니다.

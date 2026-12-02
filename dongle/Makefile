@@ -3,6 +3,12 @@
 #
 #   make            build build/nbtmirrord
 #   make static     build a static binary (copy it to any board of the same architecture)
+#
+# Raspberry Pi Zero W (ARMv6): build on the board itself (deploy/install.sh does).
+# Debian's arm-linux-gnueabihf cross compiler targets ARMv7 and its binaries
+# do not run there; a cross build needs at least
+#   CC=arm-linux-gnueabihf-gcc CFLAGS="-O2 -march=armv6zk -mfpu=vfp -mfloat-abi=hard -marm"
+# and the static libc it links must itself be built for ARMv6.
 #   make test       build and run the unit tests
 #   make tools      build the test tools (stream feeder, NBD server)
 
