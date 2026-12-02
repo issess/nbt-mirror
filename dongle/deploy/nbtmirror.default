@@ -1,0 +1,10 @@
+# Options for nbtmirrord; see "nbtmirrord --help".
+# Applied by: sudo systemctl restart nbtmirror
+#
+# More files, so that playback can go on with the next one when one is used up
+# (up to 8, each up to 4095 MiB):
+#   NBTMIRROR_OPTS="--file MIRROR1.MP4 --file MIRROR2.MP4 --file MIRROR3.MP4"
+#
+# Record every command of the head unit, for troubleshooting:
+#   NBTMIRROR_OPTS="-v --trace /run/nbtmirror-trace.log"
+NBTMIRROR_OPTS=""

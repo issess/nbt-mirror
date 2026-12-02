@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+            android:id="@+id/detail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:lineSpacingMultiplier="1.15"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <Button
+            android:id="@+id/toggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:text="@string/action_start" />
+
+        <!-- Where the dongle is -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_connection" />
+
+        <TextView
+            style="@style/Label"
+            android:text="@string/label_ssid" />
+
+        <EditText
+            android:id="@+id/ssid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_ssid"
+            android:importantForAutofill="no"
+            android:inputType="textNoSuggestions"
+            android:maxLength="32"
+            android:singleLine="true" />
+
+        <TextView
+            style="@style/Label"
+            android:labelFor="@+id/passphrase"
+            android:text="@string/label_passphrase" />
+
+        <EditText
+            android:id="@+id/passphrase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="textPassword"
+            android:maxLength="63"
+            android:singleLine="true" />
+
+        <TextView
+            style="@style/Label"
+            android:text="@string/label_host" />
+
+        <EditText
+            android:id="@+id/host"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_host"
+            android:importantForAutofill="no"
+            android:inputType="textUri"
+            android:maxLength="64"
+            android:singleLine="true" />
+
+        <!-- What is sent -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_video" />
+
+        <TextView
+            style="@style/Label"
+            android:text="@string/label_size" />
+
+        <Spinner
+            android:id="@+id/size"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <TextView
+            style="@style/Label"
+            android:text="@string/label_fps" />
+
+        <Spinner
+            android:id="@+id/fps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <TextView
+            style="@style/Label"
+            android:text="@string/label_bitrate" />
+
+        <Spinner
+            android:id="@+id/bitrate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <CheckBox
+            android:id="@+id/keep_screen_on"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:text="@string/keep_screen_on" />
+
+        <!-- How the dongle feeds the player -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_tuning" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@string/tuning_help"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <LinearLayout style="@style/NumberRow">
+
+            <TextView
+                style="@style/NumberLabel"
+                android:labelFor="@+id/max_wait"
+                android:text="@string/label_max_wait" />
+
+            <EditText
+                android:id="@+id/max_wait"
+                style="@style/NumberField"
+                android:importantForAutofill="no" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/NumberRow">
+
+            <TextView
+                style="@style/NumberLabel"
+                android:labelFor="@+id/cushion"
+                android:text="@string/label_cushion" />
+
+            <EditText
+                android:id="@+id/cushion"
+                style="@style/NumberField"
+                android:importantForAutofill="no" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/NumberRow">
+
+            <TextView
+                style="@style/NumberLabel"
+                android:labelFor="@+id/max_lag"
+                android:text="@string/label_max_lag" />
+
+            <EditText
+                android:id="@+id/max_lag"
+                style="@style/NumberField"
+                android:importantForAutofill="no" />
+        </LinearLayout>
+
+        <CheckBox
+            android:id="@+id/pad_zeros"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/pad_zeros" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/apply"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:text="@string/action_apply" />
+
+            <Button
+                android:id="@+id/catch_up"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:text="@string/action_catch_up" />
+        </LinearLayout>
+
+        <!-- What happened -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_log" />
+
+        <TextView
+            android:id="@+id/log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textIsSelectable="true"
+            android:textSize="12sp"
+            android:typeface="monospace" />
+    </LinearLayout>
+</ScrollView>

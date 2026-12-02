@@ -1,0 +1,21 @@
+[Unit]
+Description=Screen mirror USB drive for the car head unit (nbtmirrord)
+# configfs is where the USB gadget is defined. No network dependency: the
+# daemon listens on all addresses, whenever they appear.
+After=sys-kernel-config.mount systemd-modules-load.service
+Wants=sys-kernel-config.mount
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/nbtmirror
+ExecStartPre=-/sbin/modprobe -a libcomposite usb_f_fs
+ExecStart=/usr/local/bin/nbtmirrord $NBTMIRROR_OPTS
+# The head unit must never wait for us: come back at once whatever happens.
+Restart=always
+RestartSec=1
+TimeoutStopSec=5
+Nice=-10
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NBT 미러</string>
+
+    <string name="channel_name">화면 미러링</string>
+    <string name="notification_title">화면 미러링 중</string>
+    <string name="notification_text">화면을 차량의 동글로 보내고 있습니다.</string>
+
+    <string name="action_start">미러링 시작</string>
+    <string name="action_stop">중지</string>
+    <string name="action_apply">적용</string>
+    <string name="action_catch_up">지금 따라잡기</string>
+
+    <string name="status_idle">미러링 꺼짐</string>
+    <string name="status_searching">동글을 찾는 중…</string>
+    <string name="status_connecting">%1$s 연결 시도 중…</string>
+    <string name="status_connected">동글에 연결됨 (%1$s)</string>
+
+    <string name="detail_error">중지됨: %1$s</string>
+    <string name="detail_usb_configured">동글이 차량 USB 포트에 연결되어 있습니다.</string>
+    <string name="detail_usb_suspended">차량 USB 포트가 절전 상태입니다.</string>
+    <string name="detail_usb_waiting">동글이 차량 USB 포트에 연결되어 있지 않습니다.</string>
+    <string name="detail_playing">차량이 %1$s 파일을 재생 중입니다 (파일의 %2$d%% 사용).</string>
+    <string name="detail_playing_left">차량이 %1$s 파일을 재생 중입니다 (파일의 %2$d%% 사용, 약 %3$d분 남음).</string>
+    <string name="detail_source_phone">차량 화면: 이 휴대폰.</string>
+    <string name="detail_source_standby">차량 화면: 대기 화면.</string>
+    <string name="detail_not_playing">차량이 동영상 파일을 재생하고 있지 않습니다. 차량의 USB 미디어 메뉴에서 파일을 선택하세요.</string>
+    <string name="detail_counters">보낸 프레임 %1$d, 건너뜀 %2$d · 동글 내 지연 %3$s ms · 실시간으로 건너뛴 횟수 %4$s</string>
+
+    <string name="section_connection">동글</string>
+    <string name="label_ssid">동글의 Wi-Fi 이름</string>
+    <string name="hint_ssid">비우면 현재 연결된 Wi-Fi 사용</string>
+    <string name="label_passphrase">Wi-Fi 비밀번호</string>
+    <string name="label_host">주소</string>
+    <string name="hint_host">비우면 자동으로 찾음</string>
+
+    <string name="section_video">화면</string>
+    <string name="label_size">크기</string>
+    <string name="label_fps">프레임 속도</string>
+    <string name="label_bitrate">비트레이트</string>
+    <string name="value_fps">%1$d fps</string>
+    <string name="value_kbps">%1$d kbit/s</string>
+    <string name="keep_screen_on">휴대폰 화면을 켜진 상태로 유지</string>
+
+    <string name="section_tuning">조정</string>
+    <string name="tuning_help">동글이 차량 플레이어에 영상을 공급하는 방식을 바꿉니다. 미러링 중에도 적용할 수 있습니다. 대기 시간을 줄이면 지연은 줄지만 파일을 더 빨리 소모합니다.</string>
+    <string name="label_max_wait">읽기 한 번당 새 영상을 기다리는 시간 (ms)</string>
+    <string name="label_cushion">실시간보다 이만큼 뒤에서 시작 (ms)</string>
+    <string name="label_max_lag">이보다 뒤처지면 실시간으로 건너뜀 (ms)</string>
+    <string name="pad_zeros">빈 구간을 필러 데이터 대신 0으로 채움</string>
+
+    <string name="section_log">로그</string>
+
+    <string name="toast_applied">동글에 보냈습니다.</string>
+    <string name="toast_saved">저장했습니다. 다음 연결부터 적용됩니다.</string>
+    <string name="toast_catching_up">화면이 잠깐 멈췄다가 실시간으로 다시 시작됩니다.</string>
+    <string name="toast_not_connected">동글에 연결되어 있지 않습니다.</string>
+    <string name="toast_capture_denied">화면 캡처가 허용되지 않았습니다.</string>
+</resources>

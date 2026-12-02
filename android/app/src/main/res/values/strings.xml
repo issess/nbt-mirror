@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NBT Mirror</string>
+
+    <string name="channel_name">Screen mirroring</string>
+    <string name="notification_title">Mirroring the screen</string>
+    <string name="notification_text">The screen is being sent to the dongle in the car.</string>
+
+    <string name="action_start">Start mirroring</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_catch_up">Catch up now</string>
+
+    <string name="status_idle">Not mirroring</string>
+    <string name="status_searching">Looking for the dongle…</string>
+    <string name="status_connecting">Trying %1$s…</string>
+    <string name="status_connected">Connected to the dongle at %1$s</string>
+
+    <string name="detail_error">Stopped: %1$s</string>
+    <string name="detail_usb_configured">Dongle is connected to the car\'s USB port.</string>
+    <string name="detail_usb_suspended">The car\'s USB port is asleep.</string>
+    <string name="detail_usb_waiting">Dongle is not connected to the car\'s USB port.</string>
+    <string name="detail_playing">The car is playing %1$s (%2$d%% of the file used).</string>
+    <string name="detail_playing_left">The car is playing %1$s (%2$d%% of the file used, about %3$d min left).</string>
+    <string name="detail_source_phone">On the car\'s screen: this phone.</string>
+    <string name="detail_source_standby">On the car\'s screen: the waiting picture.</string>
+    <string name="detail_not_playing">The car is not playing the video file. Choose it in the car\'s USB media menu.</string>
+    <string name="detail_counters">Frames sent %1$d, skipped %2$d · delay in the dongle %3$s ms · jumps to live %4$s</string>
+
+    <string name="section_connection">Dongle</string>
+    <string name="label_ssid">Wi-Fi name of the dongle</string>
+    <string name="hint_ssid">Empty: use the Wi-Fi the phone is on</string>
+    <string name="label_passphrase">Wi-Fi password</string>
+    <string name="label_host">Address</string>
+    <string name="hint_host">Empty: find automatically</string>
+
+    <string name="section_video">Picture</string>
+    <string name="label_size">Size</string>
+    <string name="label_fps">Frame rate</string>
+    <string name="label_bitrate">Bit rate</string>
+    <string name="value_fps">%1$d fps</string>
+    <string name="value_kbps">%1$d kbit/s</string>
+    <string name="keep_screen_on">Keep the phone\'s screen on</string>
+
+    <string name="section_tuning">Tuning</string>
+    <string name="tuning_help">These change how the dongle feeds the car\'s player and can be applied while mirroring. A shorter wait lowers the delay but uses the file up faster.</string>
+    <string name="label_max_wait">Wait for new video per read (ms)</string>
+    <string name="label_cushion">Start this far behind live (ms)</string>
+    <string name="label_max_lag">Jump to live when further behind (ms)</string>
+    <string name="pad_zeros">Fill gaps with zero bytes instead of filler data</string>
+
+    <string name="section_log">Log</string>
+
+    <string name="toast_applied">Sent to the dongle.</string>
+    <string name="toast_saved">Saved. Used at the next connection.</string>
+    <string name="toast_catching_up">The picture pauses briefly and resumes live.</string>
+    <string name="toast_not_connected">Not connected to the dongle.</string>
+    <string name="toast_capture_denied">Screen capture was not allowed.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A phone beside a wide screen: status bar icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,6h2v12h-2a1,1 0,0 1,-1 -1v-10a1,1 0,0 1,1 -1zM8,5h13a1,1 0,0 1,1 1v9a1,1 0,0 1,-1 1h-13a1,1 0,0 1,-1 -1v-9a1,1 0,0 1,1 -1zM9,7v7h11v-7zM11,18h7v1.5h-7z" />
+</vector>
